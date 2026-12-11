@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Ticket Triage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand">Ticket Triage</h1>
+    <nav>
+      <a href="/">Triage</a>
+      <a href="/dashboard" class="active">Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel summary">
+      <p class="total"><span id="total">0</span> tickets classified</p>
+      <p id="p1-note" class="hint"></p>
+    </section>
+
+    <p id="empty-state" class="empty panel" hidden>
+      No data yet. <a href="/">Classify some tickets</a> to see charts here.
+    </p>
+
+    <section id="charts" class="chart-grid">
+      <div class="panel chart-wide">
+        <h2>Tickets by category</h2>
+        <div class="chart-box"><canvas id="category-chart"></canvas></div>
+      </div>
+      <div class="panel">
+        <h2>Tickets by priority</h2>
+        <div class="chart-box"><canvas id="priority-chart"></canvas></div>
+      </div>
+      <div class="panel">
+        <h2>Customer sentiment</h2>
+        <div class="chart-box"><canvas id="sentiment-chart"></canvas></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticket Triage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="brand">Ticket Triage</h1>
+    <nav>
+      <a href="/" class="active">Triage</a>
+      <a href="/dashboard">Dashboard</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="input-grid">
+      <!-- 1. Single ticket -->
+      <form id="single-form" class="panel">
+        <h2>Classify one ticket</h2>
+        <label for="ticket-text">Customer message</label>
+        <textarea id="ticket-text" rows="6" maxlength="5000"
+          placeholder="Paste the customer's message here…"></textarea>
+        <button type="submit" id="single-btn">Classify ticket</button>
+      </form>
+
+      <!-- 2. CSV upload -->
+      <form id="csv-form" class="panel">
+        <h2>Upload a CSV</h2>
+        <p class="hint">One ticket per row, in a column named <code>ticket_text</code>. Up to 50 rows.</p>
+        <label for="csv-file">CSV file</label>
+        <input type="file" id="csv-file" accept=".csv">
+        <button type="submit" id="csv-btn">Classify all tickets</button>
+      </form>
+    </section>
+
+    <!-- Messages and the latest result appear here -->
+    <div id="message" class="message" hidden></div>
+    <section id="latest" class="panel latest" hidden></section>
+
+    <!-- 3. Results table -->
+    <section class="panel">
+      <div class="table-header">
+        <h2>All tickets <span id="ticket-count" class="count"></span></h2>
+        <div class="filters">
+          <label>Category
+            <select id="filter-category"><option value="">All</option></select>
+          </label>
+          <label>Priority
+            <select id="filter-priority"><option value="">All</option></select>
+          </label>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Priority</th>
+              <th>Ticket</th>
+              <th>Category</th>
+              <th>Sentiment</th>
+              <th>Team</th>
+              <th>Suggested reply</th>
+            </tr>
+          </thead>
+          <tbody id="tickets-body"></tbody>
+        </table>
+      </div>
+      <p id="empty-state" class="empty" hidden>No tickets yet. Classify one above to get started.</p>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
